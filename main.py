@@ -17,8 +17,12 @@ def main():
     print(f"  Public key: {public_key_path} {'✓' if public_key_path.exists() else '✗'}")
     print(f"  AES key: {aes_key_path} {'✓' if aes_key_path.exists() else '✗'}")
     
-    # Create license instance (will use keys from default locations)
-    license = License()
+    # Create license instance with explicit key paths
+    license = License(
+        application_name="License Testing",
+        public_key_path=public_key_path,
+        aes_key_path=aes_key_path,
+    )
     
     print(f"\nTesting license functionality...")
     print(f"ID file path: {license.id_path}")
